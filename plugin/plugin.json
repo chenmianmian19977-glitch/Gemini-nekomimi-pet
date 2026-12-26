@@ -1,0 +1,12 @@
+{
+  "name": "gemini-cat-pet",
+  "displayName": "Gemini 彩虹星伴小猫桌宠",
+  "description": "原创 Gemini 二创 Q 版猫耳桌宠 + 独立漂浮彩虹星伴。内置 8 套共 384 帧逐帧循环动画（待机眨眼蹬脚、打盹、左右交替迈步、歪头思考、元气比耶、拎起漂浮、摸头蹭手），采用 Windows 原生透明置顶悬浮窗与官方只读 Hooks 状态联动，不改客户端、不注入 DOM、不读对话内容。",
+  "version": "2.0.0",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "启动我的 Gemini 小猫桌宠",
+    "测试一下小猫的思考/完成/报错联动动画",
+    "帮我调整小猫在对话框上方的散步范围和体型"
+  ]
+}

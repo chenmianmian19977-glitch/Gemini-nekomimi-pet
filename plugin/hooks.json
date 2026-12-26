@@ -1,0 +1,44 @@
+{
+  "gemini-cat-pet-status": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "bin\\GeminiCatHook.exe",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "bin\\GeminiCatHook.exe",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bin\\GeminiCatHook.exe",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "bin\\GeminiCatHook.exe",
+        "timeout": 5
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bin\\GeminiCatHook.exe",
+        "timeout": 5
+      }
+    ]
+  }
+}
