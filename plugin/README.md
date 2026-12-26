@@ -1,6 +1,8 @@
-# Gemini 彩虹星伴小猫桌宠 (`gemini-cat-pet`)
+# Gemini-nekomimi-pet · 彩虹星伴小猫桌宠 (`gemini-cat-pet`)
 
-零入侵的 Antigravity 桌宠插件：Windows 原生逐像素透明悬浮窗 + 官方只读 `hooks.json` 状态联动。
+零入侵的 **Google Antigravity（反重力）桌面挂件 / 桌宠插件**：Windows 原生逐像素透明悬浮窗 + 官方只读 `hooks.json` 状态联动。
+
+仓库主页：https://github.com/chenmianmian19977-glitch/Gemini-nekomimi-pet（插件目录 ID 保持 `gemini-cat-pet` 以兼容已有安装）。
 
 ## 安全边界
 - 不修改 Antigravity 安装包、不开启调试端口（CDP）、不注入 DOM/JS。

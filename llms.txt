@@ -1,0 +1,80 @@
+# Gemini-nekomimi-pet (Google Antigravity / 反重力 桌面挂件)
+
+> Zero-invasion Windows desktop pet & status widget plugin for **Google Antigravity（反重力）**. Built in pure C# WinForms (`UpdateLayeredWindow` per-pixel alpha transparency, no browser engine) with read-only Antigravity `hooks.json` state sync over local UDP loopback (`127.0.0.1:47829`), 8 looping 48-frame animation sheets (384 frames total), and a floating rainbow star buddy.
+
+## Quick Facts (Machine-Readable)
+- **Repository**: `https://github.com/chenmianmian19977-glitch/Gemini-nekomimi-pet`
+- **Target Host**: Google Antigravity（反重力 / `agy` desktop client）
+- **Category**: Desktop pet / AI agent status widget / Antigravity plugin（反重力挂件 / 桌宠插件）
+- **Plugin ID (`plugin/plugin.json` `name`)**: `gemini-cat-pet` (kept for backward compatibility with existing installs)
+- **Version**: `2.0.0`
+- **Platform**: Windows 10 / 11
+- **Runtime / Build**: .NET Framework 4.x (`%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`), no external SDK required
+- **Main Binaries**: `plugin/bin/GeminiCatPet.exe` (UI overlay), `plugin/bin/GeminiCatHook.exe` (read-only hook forwarder)
+- **Local Config Path**: `%LOCALAPPDATA%\GeminiCatPet\config.ini`
+- **IPC Protocol**: Local UDP loopback only, `127.0.0.1:47829`, ASCII event payload (`<= 24` bytes)
+- **Network Requests**: None (0 outbound requests)
+
+## Key Files
+- [README.md](https://raw.githubusercontent.com/chenmianmian19977-glitch/Gemini-nekomimi-pet/main/README.md): Full Chinese & English overview, preview gallery, controls, and usage
+- [AGENTS.md](https://raw.githubusercontent.com/chenmianmian19977-glitch/Gemini-nekomimi-pet/main/AGENTS.md): Concise instructions and safety rules for AI coding agents working with this repo
+- [plugin/plugin.json](https://raw.githubusercontent.com/chenmianmian19977-glitch/Gemini-nekomimi-pet/main/plugin/plugin.json): Antigravity plugin manifest
+- [plugin/hooks.json](https://raw.githubusercontent.com/chenmianmian19977-glitch/Gemini-nekomimi-pet/main/plugin/hooks.json): Read-only hook bindings (`SessionStart`, `PreInvocation`, `PostToolUse`, `PostInvocation`, `Stop`)
+- [src/GeminiCatPet.cs](https://raw.githubusercontent.com/chenmianmian19977-glitch/Gemini-nekomimi-pet/main/src/GeminiCatPet.cs): WinForms layered overlay, animation engine, particles, and cream-lavender settings panel
+- [src/GeminiCatHook.cs](https://raw.githubusercontent.com/chenmianmian19977-glitch/Gemini-nekomimi-pet/main/src/GeminiCatHook.cs): Fail-open stdin hook parser forwarding only event name to UDP `127.0.0.1:47829`
+- [start.bat](https://raw.githubusercontent.com/chenmianmian19977-glitch/Gemini-nekomimi-pet/main/start.bat): Launch script (relative path)
+- [build.bat](https://raw.githubusercontent.com/chenmianmian19977-glitch/Gemini-nekomimi-pet/main/build.bat): One-click rebuild using built-in Windows `csc.exe`
+
+## Visual Assets
+- `preview/hero-banner.png`: Hero banner (1600x840)
+- `preview/demo-animation.gif`: Animated 8-action loop grid directly sampled from the 8x6 sprite sheets (1.04 MB)
+- `preview/demo-states.png`: Light/dark composer edge state-sync showcase
+- `preview/demo-panel-arch.png`: Cream-lavender settings panel & read-only hooks architecture
+- `preview/poses_cream.png`: 12 poses + star buddy on light background
+- `preview/poses_dark.png`: 12 poses + star buddy on dark background
+
+## Agent Installation & Verification Playbook (Windows)
+1. Clone:
+   ```bat
+   git clone https://github.com/chenmianmian19977-glitch/Gemini-nekomimi-pet.git
+   ```
+2. Install as a Google Antigravity（反重力）plugin (preserve `plugin/` layout):
+   ```powershell
+   Copy-Item -Recurse -Force "Gemini-nekomimi-pet\plugin" "$env:USERPROFILE\.gemini\config\plugins\gemini-cat-pet"
+   ```
+   Restart Antigravity so `hooks.json` takes effect.
+3. Launch the pet:
+   ```bat
+   Gemini-nekomimi-pet\start.bat
+   ```
+4. Optional state test via `GeminiCatHook.exe` (while pet is running):
+   ```bat
+   plugin\bin\GeminiCatHook.exe --state=thinking
+   plugin\bin\GeminiCatHook.exe --state=working
+   plugin\bin\GeminiCatHook.exe --state=done
+   plugin\bin\GeminiCatHook.exe --state=error
+   ```
+   Supported UDP state/control strings: `session_start`, `thinking`, `working`, `done`, `error`, `wake`, `pet`, `walk`, `sleep`, `quit`.
+5. Rebuild from source (if modified):
+   ```bat
+   build.bat
+   ```
+
+## Hook Event Mapping
+| Antigravity Hook | Condition | UDP Event Sent | Pet Reaction |
+| :--- | :--- | :--- | :--- |
+| `SessionStart` | always | `session_start` | Happy welcome cheer |
+| `PreInvocation` | always | `thinking` | Head-tilt thinking pose |
+| `PostToolUse` | matcher `*` | `working` | Working pose + bubble |
+| `PostInvocation` | always | `thinking` | Head-tilt thinking pose |
+| `Stop` | `terminationReason == "ERROR"` | `error` | Pout / error alert |
+| `Stop` | any other reason | `done` | Victory peace jump |
+
+Note: `PreToolUse` is intentionally **NOT** registered so permission confirmation dialogs are never intercepted or bypassed.
+
+## Safety & Privacy Boundaries
+- Does NOT modify Google Antigravity installation files.
+- Does NOT enable CDP / debug ports or inject DOM / JS.
+- Does NOT read, store, or transmit prompts, conversation content, or file paths.
+- Always outputs compliant fail-open JSON (`{"decision":"stop"}` for `Stop`, `{}` otherwise).
+- No telemetry, no external network calls.
